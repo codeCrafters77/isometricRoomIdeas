@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>isometric room ideas</title>
+  <style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0;}
+  #app{background:#0a0a0a;min-height:100vh;padding:2rem 1.5rem;font-family:'Space Grotesk',sans-serif;color:#fff;}
+  .header{margin-bottom:1.75rem;}
+  .header-top{display:flex;align-items:center;gap:12px;margin-bottom:0.25rem;flex-wrap:wrap;}
+  .header h1{font-family:'Space Mono',monospace;font-size:22px;font-weight:700;letter-spacing:-0.5px;color:#fff;}
+  .header-accent{font-family:'Space Mono',monospace;font-size:11px;color:#39ff89;letter-spacing:2px;border:1px solid #39ff8944;padding:2px 8px;border-radius:4px;}
+  .header-sub{font-size:12px;color:#444;font-family:'Space Mono',monospace;margin-top:2px;}
+  .toolbar{display:flex;gap:8px;margin-bottom:1.25rem;flex-wrap:wrap;align-items:center;}
+  .search-wrap{position:relative;flex:1;min-width:160px;}
+  .search-wrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:#444;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;}
+  #searchInput{width:100%;background:#111;border:1px solid #222;border-radius:10px;color:#fff;font-family:'Space Grotesk',sans-serif;font-size:13px;padding:10px 14px 10px 38px;outline:none;transition:border-color 0.15s;}
+  #searchInput::placeholder{color:#444;}
+  #searchInput:focus{border-color:#39ff8966;}
+  .btn{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;padding:9px 14px;border-radius:8px;border:1px solid;cursor:pointer;letter-spacing:0.5px;transition:all 0.15s;white-space:nowrap;}
+  .btn-random{background:#0a0a0a;border-color:#ffd700;color:#ffd700;}
+  .btn-random:hover{background:#ffd70011;}
+  .btn-show-done{background:#0a0a0a;border-color:#333;color:#555;}
+  .btn-show-done.active{border-color:#39ff89;color:#39ff89;background:#39ff8911;}
+  .btn-reset{background:#0a0a0a;border-color:#222;color:#333;}
+  .btn-reset:hover{border-color:#ff6b6b66;color:#ff6b6b;}
+  .filter-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.25rem;}
+  .pill{font-size:11px;font-weight:500;padding:5px 12px;border-radius:20px;border:1px solid #222;background:#111;color:#555;cursor:pointer;transition:all 0.15s;font-family:'Space Grotesk',sans-serif;letter-spacing:0.3px;user-select:none;}
+  .pill:hover{border-color:#333;color:#aaa;}
+  .pill.active-gaming{border-color:#ff3cff;color:#ff3cff;background:#ff3cff0f;}
+  .pill.active-workspace{border-color:#39ff89;color:#39ff89;background:#39ff890f;}
+  .pill.active-living{border-color:#ff8c42;color:#ff8c42;background:#ff8c420f;}
+  .pill.active-fantasy{border-color:#a78bfa;color:#a78bfa;background:#a78bfa0f;}
+  .pill.active-retro{border-color:#ffd700;color:#ffd700;background:#ffd7000f;}
+  .pill.active-aesthetic{border-color:#38d8ff;color:#38d8ff;background:#38d8ff0f;}
+  .pill.active-industrial{border-color:#e0e0e0;color:#e0e0e0;background:#e0e0e00f;}
+  .pill.active-nature{border-color:#84e06e;color:#84e06e;background:#84e06e0f;}
+  .pill.active-cultural{border-color:#ff6b6b;color:#ff6b6b;background:#ff6b6b0f;}
+  .pill.active-sci-fi{border-color:#00eaff;color:#00eaff;background:#00eaff0f;}
+  .stats-bar{display:flex;align-items:center;gap:16px;margin-bottom:1.25rem;flex-wrap:wrap;}
+  .stat{display:flex;align-items:center;gap:6px;}
+  .stat-num{font-family:'Space Mono',monospace;font-size:13px;font-weight:700;}
+  .stat-num.total{color:#fff;}
+  .stat-num.done{color:#555;text-decoration:line-through;}
+  .stat-num.remain{color:#39ff89;}
+  .stat-label{font-size:11px;color:#333;}
+  .stat-divider{width:1px;height:14px;background:#1e1e1e;}
+  .bar-track{flex:1;height:3px;background:#1a1a1a;border-radius:2px;min-width:60px;}
+  .bar-fill{height:3px;background:#39ff89;border-radius:2px;transition:width 0.4s;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:10px;}
+  .card{background:#111;border:1px solid #1e1e1e;border-radius:12px;padding:14px 14px 12px;cursor:pointer;transition:border-color 0.15s,background 0.15s,opacity 0.2s;position:relative;overflow:hidden;user-select:none;}
+  .card:hover{background:#161616;}
+  .card.done{background:#0d0d0d;opacity:0.45;border-color:#1a1a1a;}
+  .card.done:hover{opacity:0.65;}
+  .card.highlighted{border-color:#ffd700!important;background:#161200!important;opacity:1!important;}
+  .card-glow{position:absolute;top:0;left:0;right:0;height:1px;opacity:0;transition:opacity 0.2s;}
+  .card:hover .card-glow{opacity:1;}
+  .card.highlighted .card-glow{opacity:1;}
+  .card-num{font-family:'Space Mono',monospace;font-size:10px;color:#333;margin-bottom:5px;}
+  .card-title{font-size:13px;font-weight:500;color:#d0d0d0;margin-bottom:10px;line-height:1.45;transition:color 0.15s;}
+  .card.done .card-title{color:#333;text-decoration:line-through;text-decoration-color:#444;}
+  .card-footer{display:flex;align-items:center;justify-content:space-between;}
+  .card-tag{display:inline-block;font-size:9px;font-weight:600;padding:3px 8px;border-radius:20px;letter-spacing:0.8px;text-transform:uppercase;font-family:'Space Mono',monospace;border:1px solid;}
+  .card-check{width:16px;height:16px;border-radius:4px;border:1px solid #2a2a2a;background:#0a0a0a;display:flex;align-items:center;justify-content:center;transition:all 0.15s;flex-shrink:0;}
+  .card.done .card-check{background:#39ff8922;border-color:#39ff8966;}
+  .card-check svg{width:10px;height:10px;stroke:#39ff89;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity 0.15s;}
+  .card.done .card-check svg{opacity:1;}
+  .tag-gaming{color:#ff3cff;border-color:#ff3cff33;background:#ff3cff08;}
+  .tag-workspace{color:#39ff89;border-color:#39ff8933;background:#39ff8908;}
+  .tag-living{color:#ff8c42;border-color:#ff8c4233;background:#ff8c4208;}
+  .tag-fantasy{color:#a78bfa;border-color:#a78bfa33;background:#a78bfa08;}
+  .tag-retro{color:#ffd700;border-color:#ffd70033;background:#ffd70008;}
+  .tag-aesthetic{color:#38d8ff;border-color:#38d8ff33;background:#38d8ff08;}
+  .tag-industrial{color:#c0c0c0;border-color:#c0c0c033;background:#c0c0c008;}
+  .tag-nature{color:#84e06e;border-color:#84e06e33;background:#84e06e08;}
+  .tag-cultural{color:#ff6b6b;border-color:#ff6b6b33;background:#ff6b6b08;}
+  .tag-sci-fi{color:#00eaff;border-color:#00eaff33;background:#00eaff08;}
+  .card-hover-gaming{border-color:#ff3cff33!important;}
+  .card-hover-workspace{border-color:#39ff8933!important;}
+  .card-hover-living{border-color:#ff8c4233!important;}
+  .card-hover-fantasy{border-color:#a78bfa33!important;}
+  .card-hover-retro{border-color:#ffd70033!important;}
+  .card-hover-aesthetic{border-color:#38d8ff33!important;}
+  .card-hover-industrial{border-color:#c0c0c033!important;}
+  .card-hover-nature{border-color:#84e06e33!important;}
+  .card-hover-cultural{border-color:#ff6b6b33!important;}
+  .card-hover-sci-fi{border-color:#00eaff33!important;}
+  .glow-gaming{background:#ff3cff;}
+  .glow-workspace{background:#39ff89;}
+  .glow-living{background:#ff8c42;}
+  .glow-fantasy{background:#a78bfa;}
+  .glow-retro{background:#ffd700;}
+  .glow-aesthetic{background:#38d8ff;}
+  .glow-industrial{background:#c0c0c0;}
+  .glow-nature{background:#84e06e;}
+  .glow-cultural{background:#ff6b6b;}
+  .glow-sci-fi{background:#00eaff;}
+  .toast{position:relative;background:#111;border:1px solid #ffd70044;border-radius:10px;padding:10px 14px;margin-bottom:1rem;font-family:'Space Mono',monospace;font-size:12px;color:#ffd700;display:none;line-height:1.5;}
+  .toast.visible{display:block;}
+  .toast-tag{font-size:9px;margin-bottom:3px;color:#666;}
+  .empty{grid-column:1/-1;text-align:center;padding:3rem 1rem;color:#333;font-family:'Space Mono',monospace;font-size:12px;}
+  .loading{text-align:center;padding:3rem 1rem;color:#333;font-family:'Space Mono',monospace;font-size:12px;}
+</style>
+</head>
+<body>
+  
+
+<div id="app">
+  <h2 class="sr-only">100 ide isometric room asset pack dengan fitur pelacakan progres</h2>
+
+  <div class="header">
+    <div class="header-top">
+      <h1>100 Isometric Room Ideas</h1>
+      <span class="header-accent">Asset Pack</span>
+    </div>
+    <p class="header-sub">// klik kartu untuk menandai sebagai selesai</p>
+  </div>
+
+  <div class="toolbar">
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="searchInput" type="text" placeholder="Cari ide room..." oninput="filterCards()" autocomplete="off" />
+    </div>
+    <button class="btn btn-random" onclick="pickRandom()" aria-label="Pilih ide acak">Acak</button>
+    <button class="btn btn-show-done" id="btnShowDone" onclick="toggleShowDone()">Tampilkan selesai</button>
+    <button class="btn btn-reset" onclick="resetAll()" aria-label="Reset semua tanda selesai">Reset</button>
+  </div>
+
+  <div class="filter-row" id="filterRow"></div>
+
+  <div class="toast" id="toast">
+    <div class="toast-tag" id="toastTag"></div>
+    <div id="toastTitle"></div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat"><span class="stat-num total" id="statTotal">100</span><span class="stat-label">total</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><span class="stat-num remain" id="statRemain">100</span><span class="stat-label">belum</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><span class="stat-num done" id="statDone">0</span><span class="stat-label">selesai</span></div>
+    <div class="bar-track"><div class="bar-fill" id="barFill" style="width:0%"></div></div>
+  </div>
+
+  <div class="grid" id="cardGrid"><div class="loading">// memuat data...</div></div>
+</div>
+
+
+</body>
+
+<script>
+const ideas = [
+  {n:1,title:"Gaming room streamer setup",tag:"gaming"},
+  {n:2,title:"Cozy lo-fi study room",tag:"aesthetic"},
+  {n:3,title:"Retro 80s arcade bedroom",tag:"retro"},
+  {n:4,title:"Cyberpunk hacker den",tag:"sci-fi"},
+  {n:5,title:"Minimal Japandi home office",tag:"workspace"},
+  {n:6,title:"Coffee shop corner booth",tag:"living"},
+  {n:7,title:"Witch's potion workshop",tag:"fantasy"},
+  {n:8,title:"Astronaut's space station pod",tag:"sci-fi"},
+  {n:9,title:"Dark academia library room",tag:"aesthetic"},
+  {n:10,title:"Cozy cabin in the snow",tag:"nature"},
+  {n:11,title:"Anime fan merch bedroom",tag:"aesthetic"},
+  {n:12,title:"Tattoo artist studio",tag:"industrial"},
+  {n:13,title:"Retro 90s kid bedroom",tag:"retro"},
+  {n:14,title:"Neon Tokyo ramen shop",tag:"cultural"},
+  {n:15,title:"Treehouse hideout room",tag:"nature"},
+  {n:16,title:"Mad scientist laboratory",tag:"fantasy"},
+  {n:17,title:"Music producer home studio",tag:"workspace"},
+  {n:18,title:"Barbershop interior",tag:"living"},
+  {n:19,title:"Cozy bookstore reading nook",tag:"aesthetic"},
+  {n:20,title:"Mushroom cottage bedroom",tag:"fantasy"},
+  {n:21,title:"Vtuber streaming room",tag:"gaming"},
+  {n:22,title:"Street food stall at night",tag:"cultural"},
+  {n:23,title:"Minimalist white gallery room",tag:"aesthetic"},
+  {n:24,title:"Underwater submarine cabin",tag:"sci-fi"},
+  {n:25,title:"Skateboard shop stockroom",tag:"living"},
+  {n:26,title:"Film photography darkroom",tag:"workspace"},
+  {n:27,title:"Rooftop garden apartment",tag:"nature"},
+  {n:28,title:"Cozy tent glamping interior",tag:"nature"},
+  {n:29,title:"Fairy tale princess chamber",tag:"fantasy"},
+  {n:30,title:"Neon-lit nail salon",tag:"aesthetic"},
+  {n:31,title:"Rustic wood cabin workshop",tag:"industrial"},
+  {n:32,title:"Pirate captain's cabin",tag:"fantasy"},
+  {n:33,title:"Korean PC bang station",tag:"gaming"},
+  {n:34,title:"Home pottery studio",tag:"workspace"},
+  {n:35,title:"Abandoned post-apocalyptic room",tag:"sci-fi"},
+  {n:36,title:"Cozy hospital patient room",tag:"living"},
+  {n:37,title:"Indie dev loft office",tag:"workspace"},
+  {n:38,title:"Flower shop interior",tag:"nature"},
+  {n:39,title:"Sneaker collector room",tag:"aesthetic"},
+  {n:40,title:"Fantasy alchemist's tower",tag:"fantasy"},
+  {n:41,title:"Tiny house living space",tag:"living"},
+  {n:42,title:"Vintage record store",tag:"retro"},
+  {n:43,title:"Stargazing observatory room",tag:"sci-fi"},
+  {n:44,title:"Sushi chef's kitchen",tag:"cultural"},
+  {n:45,title:"Children's colorful playroom",tag:"living"},
+  {n:46,title:"Brutalist concrete loft",tag:"industrial"},
+  {n:47,title:"Esports tournament booth",tag:"gaming"},
+  {n:48,title:"Enchanted forest treehouse",tag:"fantasy"},
+  {n:49,title:"Gym & home workout room",tag:"living"},
+  {n:50,title:"Vintage French café corner",tag:"retro"},
+  {n:51,title:"Zen garden meditation room",tag:"nature"},
+  {n:52,title:"Art director's creative studio",tag:"workspace"},
+  {n:53,title:"Fantasy desert caravan tent",tag:"cultural"},
+  {n:54,title:"Hacker's neon basement",tag:"sci-fi"},
+  {n:55,title:"Cozy Christmas living room",tag:"living"},
+  {n:56,title:"Indie band practice room",tag:"workspace"},
+  {n:57,title:"Nordic hygge bedroom",tag:"aesthetic"},
+  {n:58,title:"Egyptian pharaoh's chamber",tag:"cultural"},
+  {n:59,title:"Toy store display room",tag:"living"},
+  {n:60,title:"Dorm room with bunk beds",tag:"living"},
+  {n:61,title:"Luxury penthouse lounge",tag:"aesthetic"},
+  {n:62,title:"Old tailor's workshop",tag:"industrial"},
+  {n:63,title:"Cat café interior",tag:"living"},
+  {n:64,title:"90s Japanese otaku room",tag:"retro"},
+  {n:65,title:"Surfer beach shack room",tag:"nature"},
+  {n:66,title:"Coder's dark-mode cave",tag:"gaming"},
+  {n:67,title:"Fantasy ice palace chamber",tag:"fantasy"},
+  {n:68,title:"Moroccan riad sitting room",tag:"cultural"},
+  {n:69,title:"Mechanic's garage workshop",tag:"industrial"},
+  {n:70,title:"Rustic farm kitchen",tag:"nature"},
+  {n:71,title:"Cozy witch's cottage kitchen",tag:"fantasy"},
+  {n:72,title:"Retro diner booth",tag:"retro"},
+  {n:73,title:"Children's fantasy castle room",tag:"fantasy"},
+  {n:74,title:"Neon sign designer's studio",tag:"industrial"},
+  {n:75,title:"Cozy rainy day reading room",tag:"aesthetic"},
+  {n:76,title:"Sci-fi AI research lab",tag:"sci-fi"},
+  {n:77,title:"Mexican mercado stall",tag:"cultural"},
+  {n:78,title:"Underground vinyl DJ booth",tag:"retro"},
+  {n:79,title:"Fantasy dungeon prison cell",tag:"fantasy"},
+  {n:80,title:"Minimal standing desk office",tag:"workspace"},
+  {n:81,title:"Cozy autumn kitchen",tag:"living"},
+  {n:82,title:"Junk collector's storage room",tag:"industrial"},
+  {n:83,title:"Game dev workspace",tag:"gaming"},
+  {n:84,title:"Indoor plant jungle room",tag:"nature"},
+  {n:85,title:"Old western saloon corner",tag:"retro"},
+  {n:86,title:"Millennial pink influencer studio",tag:"aesthetic"},
+  {n:87,title:"Desert archaeologist's tent",tag:"cultural"},
+  {n:88,title:"Fantasy library in a tower",tag:"fantasy"},
+  {n:89,title:"Lazy Sunday bedroom",tag:"aesthetic"},
+  {n:90,title:"Cozy hobbit hole interior",tag:"fantasy"},
+  {n:91,title:"Futuristic clean-room lab",tag:"sci-fi"},
+  {n:92,title:"Scandinavian home bakery",tag:"living"},
+  {n:93,title:"Prison cell escape room setup",tag:"industrial"},
+  {n:94,title:"Retro NASA mission control",tag:"retro"},
+  {n:95,title:"Home brewing & bar room",tag:"living"},
+  {n:96,title:"Traditional Japanese tea room",tag:"cultural"},
+  {n:97,title:"Cozy cave dwelling",tag:"fantasy"},
+  {n:98,title:"Street graffiti art studio",tag:"industrial"},
+  {n:99,title:"Neon cyberpunk convenience store",tag:"sci-fi"},
+  {n:100,title:"Vintage travel collector's room",tag:"retro"},
+];
+
+const tagLabels={gaming:"Gaming",workspace:"Workspace",living:"Living",fantasy:"Fantasy",retro:"Retro",aesthetic:"Aesthetic",industrial:"Industrial",nature:"Nature",cultural:"Cultural","sci-fi":"Sci-Fi"};
+const STORAGE_KEY = "isometric-room-done-ids";
+
+let doneSet = new Set();
+let activeTag = null;
+let showDone = true;
+let highlightedN = null;
+let toastTimer = null;
+let storageReady = false;
+
+function loadDone() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const arr = JSON.parse(raw);
+      doneSet = new Set(arr);
+    }
+  } catch(e) {
+    doneSet = new Set();
+  }
+  storageReady = true;
+  renderPills();
+  filterCards();
+  updateStats();
+}
+
+function saveDone() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([...doneSet]));
+  } catch(e) {}
+}
+
+function toggleDone(n) {
+  if (doneSet.has(n)) doneSet.delete(n);
+  else doneSet.add(n);
+  saveDone();
+  filterCards();
+  updateStats();
+}
+
+function updateStats() {
+  const total = ideas.length;
+  const done = doneSet.size;
+  const remain = total - done;
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statDone').textContent = done;
+  document.getElementById('statRemain').textContent = remain;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById('barFill').style.width = pct + '%';
+}
+
+function renderPills() {
+  const row = document.getElementById('filterRow');
+  row.innerHTML = '';
+  Object.keys(tagLabels).forEach(t => {
+    const p = document.createElement('button');
+    const isActive = activeTag === t;
+    p.className = 'pill' + (isActive ? ' active-' + t : '');
+    p.textContent = tagLabels[t];
+    p.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    p.onclick = () => { activeTag = activeTag === t ? null : t; renderPills(); filterCards(); };
+    row.appendChild(p);
+  });
+}
+
+function filterCards() {
+  if (!storageReady) return;
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const grid = document.getElementById('cardGrid');
+  grid.innerHTML = '';
+  let count = 0;
+
+  ideas.forEach(i => {
+    const matchTag = !activeTag || i.tag === activeTag;
+    const matchSearch = !q || i.title.toLowerCase().includes(q) || tagLabels[i.tag].toLowerCase().includes(q);
+    const isDone = doneSet.has(i.n);
+    if (!matchTag || !matchSearch) return;
+    if (!showDone && isDone) return;
+    count++;
+
+    const card = document.createElement('div');
+    card.className = 'card' + (isDone ? ' done' : '') + (highlightedN === i.n ? ' highlighted' : '');
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', i.title + (isDone ? ' — sudah selesai' : ''));
+    card.setAttribute('tabindex', '0');
+    card.title = isDone ? 'Klik untuk batalkan tanda selesai' : 'Klik untuk tandai selesai';
+
+    card.addEventListener('mouseenter', () => { if (!isDone) card.classList.add('card-hover-' + i.tag); });
+    card.addEventListener('mouseleave', () => card.classList.remove('card-hover-' + i.tag));
+    card.addEventListener('click', () => { highlightedN = null; toggleDone(i.n); });
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); highlightedN = null; toggleDone(i.n); }});
+
+    const glow = document.createElement('div');
+    glow.className = 'card-glow glow-' + i.tag;
+
+    const num = document.createElement('div');
+    num.className = 'card-num';
+    num.textContent = '#' + String(i.n).padStart(3,'0');
+
+    const title = document.createElement('div');
+    title.className = 'card-title';
+    title.textContent = i.title;
+
+    const footer = document.createElement('div');
+    footer.className = 'card-footer';
+
+    const tag = document.createElement('span');
+    tag.className = 'card-tag tag-' + i.tag;
+    tag.textContent = tagLabels[i.tag];
+
+    const check = document.createElement('div');
+    check.className = 'card-check';
+    check.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,6 5,9 10,3"/></svg>';
+
+    footer.appendChild(tag);
+    footer.appendChild(check);
+    card.appendChild(glow);
+    card.appendChild(num);
+    card.appendChild(title);
+    card.appendChild(footer);
+    grid.appendChild(card);
+
+    if (highlightedN === i.n) {
+      setTimeout(() => card.scrollIntoView({behavior:'smooth', block:'center'}), 50);
+    }
+  });
+
+  if (count === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'empty';
+    empty.textContent = showDone ? '// no results found' : '// semua ide di kategori ini sudah selesai!';
+    grid.appendChild(empty);
+  }
+}
+
+function toggleShowDone() {
+  showDone = !showDone;
+  const btn = document.getElementById('btnShowDone');
+  btn.textContent = showDone ? 'Tampilkan selesai' : 'Sembunyikan selesai';
+  btn.classList.toggle('active', !showDone);
+  filterCards();
+}
+
+function pickRandom() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const pool = ideas.filter(i => {
+    const matchTag = !activeTag || i.tag === activeTag;
+    const matchSearch = !q || i.title.toLowerCase().includes(q) || tagLabels[i.tag].toLowerCase().includes(q);
+    return matchTag && matchSearch && !doneSet.has(i.n);
+  });
+  if (pool.length === 0) {
+    showToast(null, '// semua ide sudah selesai!');
+    return;
+  }
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  highlightedN = pick.n;
+  if (!showDone) { showDone = true; document.getElementById('btnShowDone').textContent = 'Tampilkan selesai'; document.getElementById('btnShowDone').classList.remove('active'); }
+  filterCards();
+  showToast(pick.tag, '#' + String(pick.n).padStart(3,'0') + '  ' + pick.title);
+}
+
+function showToast(tag, msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toastTag').textContent = tag ? tagLabels[tag] : '';
+  document.getElementById('toastTitle').textContent = msg;
+  toast.className = 'toast visible';
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toast.className = 'toast'; highlightedN = null; filterCards(); }, 4000);
+}
+
+function resetAll() {
+  if (!confirm('Reset semua tanda selesai? Progres kamu akan hilang.')) return;
+  doneSet.clear();
+  saveDone();
+  highlightedN = null;
+  filterCards();
+  updateStats();
+}
+
+loadDone();
+</script>
+
+</html>
